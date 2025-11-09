@@ -1,0 +1,147 @@
+================================================================================
+           SYSTEM MONITOR - WINDOWS INSTALLATION GUIDE
+================================================================================
+
+This guide will help you set up and run the System Monitor on Windows.
+
+================================================================================
+AUTOMATED INSTALLATION (RECOMMENDED)
+================================================================================
+
+We've created batch files to automate the entire process!
+
+STEP 1: Download from Replit
+-----------------------------
+1. In Replit, download these files:
+   - main.cpp
+   - Makefile
+   - setup_windows.bat
+   - setup_wsl.bat
+   - run_monitor.bat
+
+2. Save them all in the same folder (e.g., C:\system_monitor\)
+
+STEP 2: Install WSL
+-------------------
+1. Right-click "setup_windows.bat"
+2. Select "Run as administrator"
+3. Follow the prompts
+4. Restart your computer when asked
+5. After restart, Ubuntu will open - create username and password
+
+STEP 3: Set Up Development Environment
+---------------------------------------
+1. Double-click "setup_wsl.bat"
+2. Wait for it to install C++ tools and compile the program
+3. Done!
+
+STEP 4: Run the System Monitor
+-------------------------------
+1. Double-click "run_monitor.bat" anytime you want to run it!
+
+   OR
+
+2. Open Ubuntu from Start menu and run:
+   cd ~/system_monitor
+   ./system_monitor
+
+================================================================================
+KEYBOARD CONTROLS
+================================================================================
+
+When the System Monitor is running:
+
+[c] - Sort by CPU usage
+[m] - Sort by Memory usage
+[k] - Kill a process (enter PID)
+[p] - Pause/Resume updates
+[q] - Quit the program
+
+================================================================================
+MANUAL INSTALLATION (If automated scripts don't work)
+================================================================================
+
+1. Install WSL:
+   - Open PowerShell as Administrator
+   - Run: wsl --install
+   - Restart computer
+   - Set up Ubuntu (username/password)
+
+2. Install C++ compiler in WSL:
+   - Open Ubuntu
+   - Run: sudo apt update
+   - Run: sudo apt install build-essential
+
+3. Copy files to WSL:
+   - In Ubuntu, run: mkdir ~/system_monitor
+   - Run: cd ~/system_monitor
+   - Copy main.cpp to this folder
+
+4. Compile:
+   - Run: g++ -std=c++17 -Wall -Wextra -O2 -o system_monitor main.cpp
+
+5. Run:
+   - Run: ./system_monitor
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "WSL not installed" error
+Solution: Run setup_windows.bat as administrator
+
+Problem: "Permission denied" when running
+Solution: In Ubuntu, run: chmod +x ~/system_monitor/system_monitor
+
+Problem: Can't kill processes
+Solution: Run with sudo: sudo ./system_monitor
+
+Problem: Compilation errors
+Solution: Make sure build-essential is installed:
+         sudo apt install build-essential
+
+Problem: Can't find the files
+Solution: Make sure all files are in the same folder when you download them
+
+================================================================================
+WHAT DATA WILL YOU SEE?
+================================================================================
+
+The System Monitor shows REAL system data:
+✓ Real-time CPU usage from your computer
+✓ Actual memory consumption
+✓ Live list of running processes
+✓ Updates every 2 seconds
+
+NO MOCK DATA - Everything is real and live!
+
+================================================================================
+FILE DESCRIPTIONS
+================================================================================
+
+setup_windows.bat    - Installs WSL (run first, as admin)
+setup_wsl.bat       - Sets up C++ environment and compiles (run second)
+run_monitor.bat     - Launches the System Monitor (run anytime)
+main.cpp            - The source code
+Makefile            - Build configuration
+
+================================================================================
+QUICK START SUMMARY
+================================================================================
+
+1. Download all files to one folder
+2. Right-click "setup_windows.bat" → Run as administrator
+3. Restart computer
+4. Double-click "setup_wsl.bat"
+5. Double-click "run_monitor.bat"
+6. Enjoy real-time system monitoring!
+
+================================================================================
+
+For detailed information, see:
+- README.md - Full documentation
+- WINDOWS_SETUP.md - Detailed Windows setup guide
+
+Questions? Check the troubleshooting section above!
+
+================================================================================
